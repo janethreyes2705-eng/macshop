@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+
+<html lang="es-MX">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MacShop - Tienda de Productos Apple</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+
+        }
+
+
+
+        :root {
+
+            --color1: #8C455C;
+
+            --color2: #638C60;
+
+            --color3: #C6F6C8;
+
+            --color4: #EBCDB5;
+
+            --texto: #2b2b2b;
+
+            --blanco: #ffffff;
+
+            --gris-texto: #86868b;
+
+            --borde: #e0e0e5;
+
+        }
+
+
+
+        body {
+
+            background-color: var(--color4);
+
+            color: var(--texto);
+
+            padding: 20px;
+
+            max-width: 1100px;
+
+            margin: 0 auto;
+
+            padding-bottom: 40px;
+
+        }
+
+
+
+        header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            padding: 20px;
+
+            border-bottom: 3px solid var(--color1);
+
+            background: rgba(255,255,255,0.6);
+
+            border-radius: 12px;
+
+        }
+
+        header h1 { color: var(--color1); font-size: 2.2em; }
+
+
+
+        .opciones-tienda {
+
+            display: flex;
+
+            gap: 20px;
+
+            justify-content: center;
+
+            margin-bottom: 30px;
+
+        }
+
+        .opcion {
+
+            background: var(--blanco);
+
+            padding: 15px 25px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            flex: 1;
+
+            max-width: 300px;
+
+            border: 2px solid var(--color2);
+
+        }
+
+        .opcion.activa { 
+
+            border-color: var(--color1); 
+
+            background: var(--color3);
+
+        }
+
+
+
+        .tarjeta-descuento {
+
+            background: linear-gradient(135deg, var(--color1), #a85770);
+
+            color: #000000;
+
+            padding: 20px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            box-shadow: 0 4px 15px rgba(140, 69, 92, 0.35);
+
+        }
+
+        .tarjeta-descuento h3, .tarjeta-descuento p, .tarjeta-descuento strong { color: #000000; }
+
+
+
+        .tarjeta-garantia {
+
+            background: var(--blanco);
+
+            padding: 20px;
+
+            border-radius: 16px;
+
+            margin-bottom: 30px;
+
+            display: flex;
+
+            justify-content: space-around;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            border-left: 5px solid var(--color2);
+
+        }
+
+        .item-garantia { text-align: center; flex: 1; min-width: 180px; }
+
+        .item-garantia strong { color: var(--color1); display: block; margin: 5px 0; }
+
+
+
+        .formas-pago {
+
+            background: rgba(255,255,255,0.7);
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            font-size: 1.05em;
+
+        }
+
+        .formas-pago span { margin: 0 12px; color: var(--color1); font-weight: 500; }
+
+
+
+        .contenedor-producto {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+            margin-bottom: 30px;
+
+            border-left: 5px solid var(--color1);
+
+            background: linear-gradient(90deg, #ffffff, var(--color4));
+
+        }
+
+
+
+        .galeria-colores { display: flex; gap: 10px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+
+        .vista-color { min-width: 180px; border-radius: 12px; overflow: hidden; border: 3px solid transparent; background: var(--color3); display: none; }
+
+        .vista-color.activa { display: block; border-color: var(--color1); }
+
+        .vista-color img { width: 100%; height: 220px; object-fit: cover; }
+
+        .vista-color p { text-align: center; padding: 8px; font-size: 0.9em; font-weight: bold; }
+
+        .vista-color.texto-negro p { color: #000000 !important; }
+
+
+
+        .opciones { margin: 20px 0; }
+
+        .opciones h3 { margin-bottom: 10px; color: var(--color1); }
+
+        
+
+        .circulo-color {
+
+            display: inline-block;
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 50%;
+
+            margin: 5px;
+
+            cursor: pointer;
+
+            border: 2px solid transparent;
+
+        }
+
+        .circulo-color:hover, .circulo-color.seleccionado { border-color: var(--color1); transform: scale(1.15); }
+
+        .bg-plata { background: #e3e3e3; }
+
+        .bg-oro { background: #f5e6d3; }
+
+        .bg-gris { background: #a1a1a6; }
+
+
+
+        select, input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            margin: 8px 0;
+
+            border: 1px solid var(--borde);
+
+            border-radius: 8px;
+
+            font-size: 1em;
+
+            background: var(--blanco);
+
+        }
+
+        select:focus, input:focus { outline: none; border-color: var(--color2); box-shadow: 0 0 0 3px rgba(99, 140, 96, 0.2); }
+
+
+
+        .precio { font-size: 1.8em; font-weight: 700; color: var(--color1); margin: 15px 0; }
+
+        .precio-antes { font-size: 1em; color: var(--gris-texto); text-decoration: line-through; margin-left: 10px; font-weight: 400; }
+
+
+
+        .tabla {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            background: var(--blanco);
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            margin: 20px 0;
+
+        }
+
+        .tabla th, .tabla td {
+
+            padding: 12px;
+
+            text-align: center;
+
+            border-bottom: 1px solid var(--borde);
+
+        }
+
+        .tabla th { background-color: var(--color2); color: #ffffff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+
+        .tabla tr:nth-child(even) { background: var(--color4); }
+
+
+
+        .acordeon { margin: 30px 0; }
+
+        .acordeon h3 { color: var(--color2); margin-bottom: 15px; }
+
+        .pregunta {
+
+            background: var(--blanco);
+
+            border: 2px solid var(--color4);
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+            cursor: pointer;
+
+        }
+
+        .pregunta-titulo { padding: 15px; font-weight: 600; color: var(--color1); display: flex; justify-content: space-between; align-items: center; }
+
+        .pregunta-respuesta { padding: 0 15px 15px; display: none; border-top: 1px solid var(--color4); margin-top: 5px; line-height: 1.5; }
+
+        .pregunta.activa .pregunta-respuesta { display: block; }
+
+
+
+        .barra-confianza {
+
+            background: rgba(99,140,96,0.08);
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            margin: 30px 0;
+
+        }
+
+        .barra-confianza span { margin: 0 15px; color: var(--color2); font-weight: 500; }
+
+
+
+        .btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 1.1em;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            margin-top: 10px;
+
+            transition: 0.2s ease;
+
+        }
+
+        .btn-principal { background: var(--color2); color: white; }
+
+        .btn-principal:hover { background: #4e704c; transform: translateY(-1px); }
+
+        .btn-secundario { background: var(--color1); color: white; }
+
+        .btn-secundario:hover { background: #703348; transform: translateY(-1px); }
+
+
+
+        .seccion {
+
+            background: var(--blanco);
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            margin: 25px 0;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+            border-top: 4px solid var(--color4);
+
+        }
+
+        .seccion h3 { color: var(--color2); margin-bottom: 15px; }
+
+
+
+        .mapa {
+
+            width: 100%;
+
+            min-height: 220px;
+
+            border-radius: 12px;
+
+            border: 3px solid var(--color2);
+
+            margin: 15px 0;
+
+            padding: 20px;
+
+            background: rgba(255,255,255,0.85);
+
+            text-align: center;
+
+        }
+
+        .mapa p { margin: 8px 0; font-size: 1.05em; }
+
+        .mapa .dir-origen { font-weight: bold; color: var(--color2); }
+
+        .mapa .dir-destino { font-weight: bold; color: var(--color1); }
+
+        .btn-mapa {
+
+            display: inline-block;
+
+            margin-top: 12px;
+
+            padding: 10px 20px;
+
+            background: var(--color2);
+
+            color: white;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 500;
+
+        }
+
+        .btn-mapa:hover { background: #4e704c; }
+
+
+
+        .registro-ventas {
+
+            background: rgba(255,255,255,0.7);
+
+            border: 2px solid var(--color4);
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin: 30px 0;
+
+        }
+
+        .registro-ventas h3 { color: var(--color1); text-align: center; margin-bottom: 15px; }
+
+        .resumen-general {
+
+            display: flex;
+
+            justify-content: space-around;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .cuadro-dato {
+
+            background: var(--color3);
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            min-width: 160px;
+
+            border: 2px solid var(--color2);
+
+        }
+
+        .cuadro-dato .etiqueta { font-weight: bold; color: var(--color1); font-size: 1em; }
+
+        .cuadro-dato .valor { font-size: 1.8em; font-weight: 700; margin: 5px 0; }
+
+        .lista-ventas {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+
+        }
+
+        .lista-ventas th, .lista-ventas td {
+
+            padding: 10px;
+
+            text-align: center;
+
+            border-bottom: 1px solid var(--borde);
+
+        }
+
+        .lista-ventas th { background-color: var(--color2); color: white; }
+
+        .lista-ventas tr:nth-child(even) { background: var(--color4); }
+
+
+
+        .productos-relacionados {
+
+            display: flex;
+
+            gap: 20px;
+
+            overflow-x: auto;
+
+            padding: 10px 0;
+
+        }
+
+        .tarjeta-producto {
+
+            min-width: 180px;
+
+            background: var(--color3);
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            text-align: center;
+
+            flex-shrink: 0;
+
+            transition: 0.2s;
+
+            border: 2px solid var(--color4);
+
+        }
+
+        .tarjeta-producto:hover { transform: translateY(-4px); box-shadow: 0 6px 14px rgba(99,140,96,0.2); background: var(--color4); }
+
+        .tarjeta-producto img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: white; padding: 4px; }
+
+        .tarjeta-producto strong { color: var(--color1); }
+
+
+
+        .oculto { display: none; }
+
+        .ticket { line-height: 1.8; }
+
+        .ticket hr { margin: 15px 0; border: none; border-top: 2px dashed var(--color1); background: var(--color4); }
+
+
+
+        .mensaje-final {
+
+            background: linear-gradient(135deg, var(--color3), var(--color4));
+
+            border: 3px solid var(--color1);
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            margin: 30px 0;
+
+        }
+
+        .mensaje-final h2 { font-size: 2em; color: var(--color1); margin-bottom: 15px; }
+
+        .emojis { font-size: 2.5em; margin: 15px 0; letter-spacing: 8px; }
+
+
+
+        footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-top: 3px solid var(--color1);
+
+            margin-top: 40px;
+
+            background: rgba(255,255,255,0.6);
+
+            border-radius: 12px 12px 0 0;
+
+        }
+
+        footer p { margin: 5px 0; color: var(--texto); }
+
+        footer strong { color: var(--color1); }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<header>
+
+    <h1>🖥️ MacShop</h1>
+
+    <p>Tu tienda física y en línea de productos Apple</p>
+
+</header>
+
+
+
+<div class="opciones-tienda">
+
+    <div class="opcion activa">🏪 Tienda Física y Entrega a Domicilio</div>
+
+    <div class="opcion">🛒 Compra en Línea y Recoge</div>
+
+</div>
+
+
+
+<div class="tarjeta-descuento">
+
+    <h3>🎉 ¡Descuento Especial!</h3>
+
+    <p>Al hacer una compra total igual o mayor a <strong>$18,000.00</strong> obtienes <strong>$1,200.00 pesos de descuento adicionales</strong></p>
+
+</div>
+
+
+
+<div class="tarjeta-garantia">
+
+    <div class="item-garantia">✅ <strong>Garantía de 1 año</strong> directa con nosotros</div>
+
+    <div class="item-garantia">🛠️ <strong>Revisión sin costo</strong> los primeros 3 meses</div>
+
+    <div class="item-garantia">📦 <strong>Cambio inmediato</strong> si llega dañado</div>
+
+</div>
+
+
+
+<div class="formas-pago">
+
+    💳 Tarjetas de crédito y débito | 💵 Efectivo | 💸 Transferencia SPEI | 📱 CoDi
+
+</div>
+
+
+
+<section class="contenedor-producto" id="vista-producto">
+
+    <div>
+
+        <div class="galeria-colores" id="galeria">
+
+            <div class="vista-color activa" data-color="plata">
+
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=340&auto=format&fit=crop&q=80" alt="MacBook Plata">
+
+                <p>Color Plata</p>
+
+            </div>
+
+            <div class="vista-color texto-negro" data-color="oro">
+
+                <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=340&auto=format&fit=crop&q=80" alt="MacBook Oro">
+
+                <p>ORO ESTELAR</p>
+
+            </div>
+
+            <div class="vista-color" data-color="gris">
+
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=340&auto=format&fit=crop&q=80" alt="MacBook Gris">
+
+                <p>Gris Espacial</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="datos">
+
+        <div class="opciones">
+
+            <h3>Elige tu color:</h3>
+
+            <span class="circulo-color bg-plata seleccionado" data-color="plata" title="Plata"></span>
+
+            <span class="circulo-color bg-oro" data-color="oro" title="Oro Estelar"></span>
+
+            <span class="circulo-color bg-gris" data-color="gris" title="Gris Espacial"></span>
+
+        </div>
+
+
+
+        <div class="opciones">
+
+            <h3>Capacidad de almacenamiento:</h3>
+
+            <select id="almacenamiento">
+
+                <option value="9499">256 GB - $9,499.00</option>
+
+                <option value="11999">512 GB - $11,999.00</option>
+
+                <option value="14499">1 TB - $14,499.00</option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="opciones">
+
+            <h3>Cantidad:</h3>
+
+            <input type="number" min="1" value="1" id="cantidad">
+
+        </div>
+
+
+
+        <p class="precio" id="etiqueta-precio">$9,499.00 <span class="precio-antes" id="etiqueta-antes">$11,299.00</span></p>
+
+    </div>
+
+</section>
+
+
+
+<section class="seccion">
+
+    <h3>💰 Precios y Ahorro al Mayoreo</h3>
+
+    <table class="tabla">
+
+        <tr><th>Cantidad</th><th>Total Sin Descuento</th><th>Total Con Descuento</th><th>Ahorro Total</th></tr>
+
+        <tr><td>2 piezas</td><td>$18,998.00</td><td>$15,618.24</td><td>$3,379.76</td></tr>
+
+        <tr><td>4 piezas</td><td>$37,996.00</td><td>$25,197.20</td><td>$12,798.80</td></tr>
+
+        <tr><td>8 piezas</td><td>$75,992.00</td><td>$51,994.40</td><td>$23,997.60</td></tr>
+
+    </table>
+
+</section>
+
+
+
+<section class="acordeon">
+
+    <h3>❓ Preguntas Frecuentes</h3>
+
+
+
+    <div class="pregunta">
+
+        <div class="pregunta-titulo">¿Puedo recoger el mismo día? <span>▼</span></div>
+
+        <div class="pregunta-respuesta">Claro que sí! Si realizas tu compra antes de las 5:00 de la tarde puedes pasar por él a nuestra sucursal el mismo día, en el horario de 9:00 a 6:00 de la tarde. Solo necesitas presentar tu identificación oficial y el número de pedido que te llegará por correo.</div>
+
+    </div>
+
+
+
+    <div class="pregunta">
+
+        <div class="pregunta-titulo">¿Qué pasa si me arrepiento? <span>▼</span></div>
+
+        <div class="pregunta-respuesta">Tienes hasta 15 días naturales después de recibir el producto para devolverlo o cambiarlo sin dar explicaciones. Debe estar en perfectas condiciones con su caja original, manuales y todos sus accesorios. Te devolvemos todo tu dinero de inmediato o lo cambiamos por el modelo que prefieras.</div>
+
+    </div>
+
+
+
+    <div class="pregunta">
+
+        <div class="pregunta-titulo">¿Cuánto tarda en llegar? <span>▼</span></div>
+
+        <div class="pregunta-respuesta">Dentro de Nuevo León llega de 1 a 2 días hábiles. Al resto de México el tiempo es de 3 a 5 días hábiles. En cuanto se despacha te mandamos un mensaje con el número de guía para que le des seguimiento en todo momento.</div>
+
+    </div>
+
+
+
+    <div class="pregunta">
+
+        <div class="pregunta-titulo">¿Qué pasa si no me decido? <span>▼</span></div>
+
+        <div class="pregunta-respuesta">No hay problema! Puedes pedirnos más fotos o información detallada, apartar el producto por 24 horas sin pagar nada o venir personalmente a probarlo y conocerlo a la tienda cuando quieras sin ningún compromiso.</div>
+
+    </div>
+
+
+
+    <div class="pregunta">
+
+        <div class="pregunta-titulo">¿Qué formas de pago aceptan? <span>▼</span></div>
+
+        <div class="pregunta-respuesta">Aceptamos tarjetas de crédito y débito Visa, Mastercard y American Express. También recibimos efectivo en la tienda, transferencias SPEI y pagos con CoDi. Todos los cobros por internet están protegidos con cifrado de seguridad.</div>
+
+    </div>
+
+</section>
+
+
+
+<section class="registro-ventas">
+
+    <h3>📋 REGISTRO TOTAL DE PRODUCTOS VENDIDOS</h3>
+
+    <p style="text-align:center; font-size:0.95em; margin-bottom:15px;">Cuenta desde el primer día que abras la tienda y funciona con cualquier producto que agregues después</p>
+
+    <div class="resumen-general">
+
+        <div class="cuadro-dato">
+
+            <div class="etiqueta">Primera venta registrada:</div>
+
+            <div class="valor">Aún sin ventas</div>
+
+        </div>
+
+        <div class="cuadro-dato">
+
+            <div class="etiqueta">Total de productos vendidos:</div>
+
+            <div class="valor" id="total-vendidos">0</div>
+
+        </div>
+
+        <div class="cuadro-dato">
+
+            <div class="etiqueta">Total de ventas en dinero:</div>
+
+            <div class="valor" id="total-dinero">$0.00</div>
+
+        </div>
+
+    </div>
+
+    <table class="lista-ventas" id="tabla-ventas">
+
+        <tr>
+
+            <th>Fecha</th>
+
+            <th>Producto</th>
+
+            <th>Cantidad</th>
+
+            <th>Monto</th>
+
+        </tr>
+
+    </table>
+
+</section>
+
+
+
+<section class="seccion">
+
+    <h3>📍 Datos de Envío y Tienda</h3>
+
+    <p><strong>Ubicación de la tienda y salida de pedidos:</strong></p>
+
+    <p>Colonia Popular José Paz, Calle Francisco Villa No. 208, García, Nuevo León.</p>
+
+    
+
+    <div class="mapa">
+
+        <p><strong>📍 Dirección de salida fija:</strong> <span class="dir-origen">Calle Francisco Villa #208, Col. Popular José Paz, García, N.L.</span></p>
+
+        <p><strong>🏠 Dirección de entrega:</strong> <span class="dir-destino" id="dir-mostrar">Aún no ingresada</span></p>
+
+        <a id="enlace-ruta" class="btn-mapa" href="https://www.google.com/maps/dir/?api=1&origin=Francisco+Villa+208,+Popular+Jose+Paz,+66000+Garcia,+N.L.&destination=Garcia,+N.L." target="_blank">🔗 Ver ruta completa en Google Maps</a>
+
+    </div>
+
+    <p style="text-align:center; font-size:0.9em; margin-top: 5px;"><em>También puedes venir a recoger tu compra directamente aquí</em></p>
+
+
+
+    <h4 style="margin-top: 15px;">Costo de entrega según distancia:</h4>
+
+    <ul style="margin:10px 20px;">
+
+        <li>Hasta 150 km: $39.00</li>
+
+        <li>De 151 a 400 km: $59.00</li>
+
+        <li>De 401 a 800 km: $89.00</li>
+
+        <li>Más de 800 km: $129.00</li>
+
+    </ul>
+
+</section>
+
+
+
+<section class="seccion">
+
+    <h3>✨ Productos que también te pueden gustar</h3>
+
+    <div class="productos-relacionados">
+
+        <div class="tarjeta-producto">
+
+            <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=380&auto=format&fit=crop&q=80" alt="AirPods">
+
+            <p>AirPods 3ra Generación</p>
+
+            <strong>$2,499.00</strong>
+
+        </div>
+
+        <div class="tarjeta-producto">
+
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=380&auto=format&fit=crop&q=80" alt="iPad">
+
+            <p>iPad 9na Generación</p>
+
+            <strong>$5,499.00</strong>
+
+        </div>
+
+        <div class="tarjeta-producto">
+
+            <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=380&auto=format&fit=crop&q=80" alt="Apple Watch">
+
+            <p>Apple Watch SE</p>
+
+            <strong>$3,799.00</strong>
+
+        </div>
+
+        <div class="tarjeta-producto">
+
+            <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=380&auto=format&fit=crop&q=80" alt="Cargador">
+
+            <p>Cargador y Cable Original</p>
+
+            <strong>$449.00</strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<div class="barra-confianza">
+
+    🔒 Tus datos están protegidos | 🔐 Compra totalmente segura | 🚚 Envío siempre rastreado
+
+</div>
+
+
+
+<button class="btn btn-principal" onclick="mostrarFormulario()">🛒 Agregar al carrito y Comprar</button>
+
+
+
+<section class="seccion oculto" id="formulario-compra">
+
+    <h3>📋 Completa tus datos</h3>
+
+    <input type="text" id="input-nombre" placeholder="Nombre completo">
+
+    <input type="text" id="input-direccion" placeholder="Dirección de entrega completa">
+
+    <input type="tel" placeholder="Teléfono de contacto">
+
+    <input type="email" placeholder="Correo electrónico">
+
+    <hr style="border-color: var(--color1);">
+
+    <h4>Datos de la tarjeta</h4>
+
+    <input type="text" placeholder="Número de tarjeta">
+
+    <div style="display:flex; gap:10px;">
+
+        <input type="text" placeholder="Fecha de vencimiento" style="flex:1;">
+
+        <input type="text" placeholder="CVV" style="flex:1;">
+
+    </div>
+
+    <button class="btn btn-secundario" onclick="generarTicket()">✅ Confirmar Compra</button>
+
+</section>
+
+
+
+<section class="seccion oculto" id="ticket">
+
+    <h3 style="text-align:center;">🧾 TICKET DE COMPRA</h3>
+
+    <div class="ticket">
+
+        <p><strong>Producto:</strong> <span id="prod-ticket"></span></p>
+
+        <p><strong>Cantidad:</strong> <span id="cant-final">1</span> unidad</p>
+
+        <p><strong>Dirección de Entrega:</strong> <span id="dir-final"></span></p>
+
+        <hr>
+
+        <p>Subtotal: <strong>$<span id="subtotal">9,499.00</span></strong></p>
+
+        <p>Descuento especial +$18,000: <strong id="desc-especial">$0.00</strong></p>
+
+        <p>IVA 16%: <strong id="iva">$1,519.84</strong></p>
+
+        <p>Costo de envío: <strong>$59.00</strong></p>
+
+        <hr>
+
+        <p style="font-size:1.3em; text-align:right;"><strong>TOTAL A PAGAR: $<span id="total-final">11,077.84</span></strong></p>
+
+        <p style="margin-top:20px;">Pedido saldrá de la ubicación fija: <strong>Col. Popular José Paz, Calle Francisco Villa #208, García, N.L.</strong></p>
+
+        
+
+        <div class="mapa" style="margin-top: 15px;">
+
+            <p><strong>📍 Dirección de salida fija:</strong> <span class="dir-origen">Calle Francisco Villa #208, Col. Popular José Paz, García, N.L.</span></p>
+
+            <p><strong>🏠 Dirección de entrega:</strong> <span class="dir-destino" id="dir-ticket"></span></p>
+
+            <a id="enlace-ruta-ticket" class="btn-mapa" href="#" target="_blank">🔗 Ver ruta completa en Google Maps</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="mensaje-final oculto" id="agradecimiento">
+
+    <h2>¡Muchísimas gracias por su compra! 🫂</h2>
+
+    <div class="emojis">🎉 🥳 💖 ✨ 🙏 📦 🚚</div>
+
+    <p style="font-size:1.1em;">Su pedido ha quedado registrado exitosamente. Pronto nos pondremos en contacto para coordinar la entrega.</p>
+
+</section>
+
+
+
+<footer>
+
+    <p><strong>MacShop</strong> | Tu mejor opción en tecnología</p>
+
+    <p>Francisco Villa No. 208, Col. Popular José Paz, García, Nuevo León</p>
+
+    <p>Tel: 81-1234-5678 | Todos los derechos reservados © 2026</p>
+
+</footer>
+
+
+
+<script>
+
+    let colorSeleccionadoTexto = "Plata";
+
+    const dirFijaCod = encodeURIComponent("Francisco Villa 208, Popular Jose Paz, 66000 Garcia, N.L.");
+
+    
+
+    let historialVentas = JSON.parse(localStorage.getItem('historialVentas') || '[]');
+
+    actualizarRegistro();
+
+
+
+    function registrarVenta(producto, cantidad, montoTotal){
+
+        const nueva = {
+
+            fecha: new Date().toLocaleDateString('es-MX'),
+
+            producto: producto,
+
+            cantidad: cantidad,
+
+            total: montoTotal
+
+        };
+
+        historialVentas.push(nueva);
+
+        localStorage.setItem('historialVentas', JSON.stringify(historialVentas));
+
+        actualizarRegistro();
+
+    }
+
+
+
+    function actualizarRegistro(){
+
+        const tabla = document.getElementById('tabla-ventas');
+
+        while(tabla.rows.length > 1) tabla.deleteRow(1);
+
+
+
+        let totalPiezas = 0;
+
+        let totalDinero = 0;
+
+
+
+        historialVentas.forEach(venta => {
+
+            totalPiezas += venta.cantidad;
+
+            totalDinero += venta.total;
+
+
+
+            const fila = tabla.insertRow();
+
+            fila.insertCell(0).textContent = venta.fecha;
+
+            fila.insertCell(1).textContent = venta.producto;
+
+            fila.insertCell(2).textContent = venta.cantidad;
+
+            fila.insertCell(3).textContent = `$${venta.total.toLocaleString('es-MX', {minimumFractionDigits: 2})}`;
+
+        });
+
+
+
+        document.getElementById('total-vendidos').textContent = totalPiezas;
+
+        document.getElementById('total-dinero').textContent = `$${totalDinero.toLocaleString('es-MX', {minimumFractionDigits: 2})}`;
+
+    }
+
+
+
+    // Selector de colores corregido con clase exclusiva
+
+    document.querySelectorAll('.circulo-color').forEach(opcion => {
+
+        opcion.addEventListener('click', function() {
+
+            document.querySelectorAll('.circulo-color').forEach(el => el.classList.remove('seleccionado'));
+
+            this.classList.add('seleccionado');
+
+
+
+            let color = this.getAttribute('data-color');
+
+            colorSeleccionadoTexto = this.getAttribute('title');
+
+
+
+            document.querySelectorAll('.vista-color').forEach(vista => {
+
+                vista.classList.remove('activa');
+
+                if(vista.getAttribute('data-color') === color) {
+
+                    vista.classList.add('activa');
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+
+    document.getElementById('almacenamiento').addEventListener('change', function() {
+
+        let precioBase = parseFloat(this.value);
+
+        let precioAntes = precioBase + 1800;
+
+        document.getElementById('etiqueta-precio').innerHTML = `$${precioBase.toLocaleString('es-MX', {minimumFractionDigits: 2})} <span class="precio-antes">$${precioAntes.toLocaleString('es-MX', {minimumFractionDigits: 2})}</span>`;
+
+    });
+
+
+
+    document.querySelectorAll('.pregunta-titulo').forEach(preg => {
+
+        preg.addEventListener('click', function() {
+
+            this.parentElement.classList.toggle('activa');
+
+        });
+
+    });
+
+
+
+    function mostrarFormulario(){
+
+        document.getElementById('formulario-compra').classList.remove('oculto');
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+    }
+
+
+
+    function generarTicket(){
+
+        let cant = parseInt(document.getElementById('cantidad').value) || 1;
+
+        let selectCap = document.getElementById('almacenamiento');
+
+        let precioBase = parseFloat(selectCap.value);
+
+        let textoCapacidad = selectCap.options[selectCap.selectedIndex].text.split(' - ')[0];
+
+        let nombreProducto = `MacBook Air M2 ${colorSeleccionadoTexto} ${textoCapacidad}`;
+
+        let direccionCliente = document.getElementById('input-direccion').value.trim();
+
+
+
+        if(!direccionCliente) {
+
+            direccionCliente = "García, N.L.";
+
+        }
+
+        
+
+        let subtotal = cant * precioBase;
+
+        let descEspecial = subtotal >= 18000 ? 1200 : 0;
+
+        let iva = subtotal * 0.16;
+
+        let envio = 59;
+
+        let total = subtotal + iva + envio - descEspecial;
+
+        let dirClienteCod = encodeURIComponent(direccionCliente);
+
+        let enlaceRuta = `https://www.google.com/maps/dir/?api=1&origin=${dirFijaCod}&destination=${dirClienteCod}`;
+
+
+
+        registrarVenta(nombreProducto, cant, total);
+
+
+
+        document.getElementById('prod-ticket').innerText = nombreProducto;
+
+        document.getElementById('cant-final').innerText = cant;
+
+        document.getElementById('dir-final').innerText = direccionCliente;
+
+        document.getElementById('dir-mostrar').innerText = direccionCliente;
+
+        document.getElementById('dir-ticket').innerText = direccionCliente;
+
+        document.getElementById('subtotal').innerText = subtotal.toLocaleString('es-MX', {minimumFractionDigits: 2});
+
+        document.getElementById('desc-especial').innerText = `$${descEspecial.toLocaleString('es-MX', {minimumFractionDigits: 2})}`;
+
+        document.getElementById('iva').innerText = `$${iva.toLocaleString('es-MX', {minimumFractionDigits: 2})}`;
+
+        document.getElementById('total-final').innerText = total.toLocaleString('es-MX', {minimumFractionDigits: 2});
+
+        document.getElementById('enlace-ruta').href = enlaceRuta;
+
+        document.getElementById('enlace-ruta-ticket').href = enlaceRuta;
+
+
+
+        document.getElementById('vista-producto').style.opacity = '0.4';
+
+        document.getElementById('formulario-compra').classList.add('oculto');
+
+        document.getElementById('ticket').classList.remove('oculto');
+
+        
+
+        setTimeout(() => {
+
+            document.getElementById('agradecimiento').classList.remove('oculto');
+
+            window.scrollTo(0, document.body.scrollHeight);
+
+        }, 800);
+
+    }
+
+</script>
+
+
+
+</body>
+
+</html>
